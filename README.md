@@ -196,20 +196,19 @@ Installed in `composer.json`:
 |---|---|
 | `laravel/framework ^13.0` | target framework (audit Q1) |
 | `laravel/tinker ^3.0` | shipped by the Laravel skeleton; keeps `artisan tinker` usable |
-| `vladimir-yuldashev/laravel-queue-rabbitmq ^15.0` | Laravel has no first-party AMQP driver (audit B3); owner chose the AMQP bridge option (Q3). v15 declares `illuminate/queue ^13` compatibility |
+| `vladimir-yuldashev/laravel-queue-rabbitmq ^15.0` | Laravel has no first-party AMQP driver |
 | `php ^8.5`, `ext-pdo_pgsql`, `ext-redis`, `ext-sockets`, `ext-intl`, `ext-zip` | target PHP version and the extensions the app actually needs: PostgreSQL, Redis cache/locks, php-amqplib transport, ICU locale handling, archive handling |
-| `phpunit/phpunit ^12.5.12` | test runner (owner decision Q20: PHPUnit, not Pest) |
+| `phpunit/phpunit ^12.5.12` | test runner |
 | `nunomaduro/collision ^8.6` | readable test/exception output for `php artisan test` |
 | `fakerphp/faker`, `mockery/mockery` | skeleton factories/tests and future test doubles |
-| `friendsofphp/php-cs-fixer ^3.95` | formatter chosen by the owner (Q22); config `.php-cs-fixer.php` enforces PSR-12 and `declare(strict_types=1)` |
+| `friendsofphp/php-cs-fixer ^3.95` | formatter; config `.php-cs-fixer.php` enforces PSR-12 and `declare(strict_types=1)` |
 | `roave/security-advisories dev-latest` | blocks installation of packages with known advisories |
 
-Not installed on purpose (nothing in this skeleton consumes them yet; each needs a
-separate approval): `laravel/sanctum` (API auth, audit M2), `laravel/reverb`
-(realtime, audit Q7), `laravel/horizon` (owner chose the AMQP bridge, Q3),
+Not installed on purpose (nothing in this skeleton consumes them yet): `laravel/sanctum` (API auth, audit M2), `laravel/reverb`
+(realtime), `laravel/horizon` (AMQP bridge),
 `spatie/laravel-activitylog`, `maatwebsite/excel`, `barryvdh/laravel-dompdf`,
 `guzzlehttp/guzzle`, `jenssegers/agent`, `predis/predis`, `doctrine/dbal`,
-PHPStan/Larastan (level not decided yet, Q23).
+PHPStan/Larastan (level not decided yet).
 
 ## 9. Known gaps in this stage
 
