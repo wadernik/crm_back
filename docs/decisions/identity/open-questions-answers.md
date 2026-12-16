@@ -318,4 +318,7 @@ The result should provide:
 - **IDENT-Q-059** — Approved. Let's take an Option B. Yes, it's more complex, but more efficient on DB load.
 - **IDENT-Q-056b** — Approved. Use option A.
 
+- **IDENT-Q-064** — Drop UserDeactivated event. We don't deactivate users at all, only delete or block is acceptable.
+- **IDENT-Q-065** — Yes, confirm.
+
 
