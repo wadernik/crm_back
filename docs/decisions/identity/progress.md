@@ -1,6 +1,6 @@
 # Identity — Progress
 
-Status: Phase 1 (discovery) complete — no open questions; awaiting project-owner approval to begin spec drafting. No code has been modified.
+Status: Phase 1 (discovery) complete; Phase 2 (spec drafting) in progress — draft files written under `docs/specifications/identity/`, all status `draft`, awaiting project-owner approval. No code has been modified. Two follow-up questions opened during drafting: IDENT-Q-064, IDENT-Q-065.
 
 ## Context for a new session
 
@@ -31,7 +31,18 @@ Status: Phase 1 (discovery) complete — no open questions; awaiting project-own
 
 ## Next step
 
-Draft `docs/specifications/identity/` files (module spec, feature, domain, technical, acceptance-criteria) as `draft` status — **blocked on project-owner approval** to begin.
+Owner review and approval of the draft specs; approved requirements are reflected per the workflow before any implementation. Implement only against approved specs.
+
+## Files
+
+```text
+docs/specifications/identity/
+├── identity-module.md             (IDENTITY-SPEC-001)
+├── feature/                       (IDENTITY-FS-001..005)
+├── domain/                        (IDENTITY-DM-001, IDENTITY-EV-001)
+├── technical/                     (IDENTITY-TC-001..003)
+└── acceptance-criteria/           (IDENTITY-AC-001)
+```
 
 ## Files
 

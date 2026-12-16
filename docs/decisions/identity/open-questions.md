@@ -73,4 +73,5 @@ Answers source: `open-questions-answers.md` (consolidated answer rounds 001–00
 
 ## Open
 
-None — all questions resolved as of 2026-12-15.
+- **IDENT-Q-064** (non-blocking) — Audit catalog: relationship between `UserDeactivated` and `UserBlocked`/`UserUnblocked` (Q-062). Is `UserDeactivated` the soft-delete event, or a separate deactivation action? Needs a definition to avoid two overlapping events.
+- **IDENT-Q-065** (non-blocking) — Permission keys not in the confirmed set: admin PIN reset for another user (`UserPinReset` implies an operation — `identity.users.pin_reset`?) and user restore (Q-014). Confirm whether they get permission keys and their names.
