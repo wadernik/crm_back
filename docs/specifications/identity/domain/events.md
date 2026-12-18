@@ -3,7 +3,7 @@ id: IDENTITY-EV-001
 name: Identity event catalogs
 version: 0.1.0
 status: draft
-updated_at: 2026-12-15
+updated_at: 2026-12-
 ---
 
 # Event catalogs
@@ -15,8 +15,7 @@ Three catalogs, per approved decision (round 1, item 14): **domain events**, **s
 Emitted inside the process; the canonical names shared with the audit catalog:
 
 - `UserCreated` — draft creation (IDENT-Q-027).
-- `UserRegistered` — confirmation completion (IDENT-Q-027).
-- `UserActivated` — activation.
+- `UserRegistered` — confirmation completion, which is also activation: after successful registration the account is active. `UserActivated` is merged into it and dropped (IDENT-Q-067).
 - `UserEmailChanged` — email change: admin/manager resend target or user self-edit during confirmation (IDENT-Q-061).
 - `UserPinChanged` — user changes their own PIN, `change_method: self_service | administrator` (IDENT-Q-044).
 - `UserPinReset` — administrator resets another user's PIN.
@@ -35,15 +34,14 @@ Minimum catalog (IDENT-Q-026, as amended):
 | `AccessTokenIssued` | token created | token_id, token_type, expires_at |
 | `AccessTokenRevoked` | token revoked | token_id, revocation_reason |
 | `UserCreated` | draft created | target_user_id |
-| `UserActivated` | activated | target_user_id |
-| `UserDeactivated` | account deactivated | target_user_id, reason — **meaning vs `UserBlocked` open: see Q-064** |
+| `UserRegistered` | confirmation completion = activation (IDENT-Q-067) | target_user_id |
+| `UserEmailChanged` | email change | target_user_id (IDENT-Q-061) |
 | `UserBlocked` | account blocked (replaces `UserLocked`, IDENT-Q-062) | target_user_id, reason |
 | `UserUnblocked` | block removed | target_user_id |
 | `UserPinChanged` | PIN changed | change_method |
-| `UserPinReset` | admin resets another user's PIN | target_user_id |
+| `UserPinReset` | admin resets another user's PIN (`identity.users.pin_reset`, IDENT-Q-065) | target_user_id |
 | `UserRoleChanged` | role change | old_role_id, new_role_id |
 | `UserPermissionChanged` | permission change | old_permissions, new_permissions |
-| `UserEmailChanged` | email change | target_user_id (IDENT-Q-061) |
 
 Audit rules (approved, IDENT-Q-026):
 - Record every failed attempt, including unknown users (`user_id` null); never store the submitted PIN or raw account identifier.

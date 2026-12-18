@@ -67,5 +67,9 @@ Chronological record of approved, rejected, and superseded decisions. Entries ar
 | IDENT-Q-063 | Self-service permission keys `identity.profile.view/edit/regenerate_pin`, `identity.tokens.revoke_own`; seeded to every role | Approved | 2026-12-15 | open-questions-answers.md |
 | IDENTITY-DEC-001 | System actor representation: `actor_type` column, `actor_user_id` NULL for system actions (Option A) | Accepted | 2026-12-15 | proposals/IDENTITY-DEC-001.md |
 | IDENTITY-DEC-002 | Authorization caching: Option B — Redis cache keyed by user with per-role version-key invalidation (owner chose B over recommended A) | Accepted | 2026-12-15 | proposals/IDENTITY-DEC-002.md |
+| IDENT-Q-064 | `UserDeactivated` dropped from the audit catalog; only block and delete exist as actions | Approved | 2026-12-15 | open-questions-answers.md (round 6) |
+| IDENT-Q-065 | Admin PIN reset and user restore get permission keys; `identity.users.pin_reset`, `identity.users.restore` (restore name is agent proposal) | Approved | 2026-12-15 | open-questions-answers.md (round 6) |
+| IDENT-Q-066 | Timestamps for aggregate roots: `created_at`/`updated_at` added to User, Role, Permission aggregates (owner instruction). Audit events keep `occurred_at` as the single timestamp — no separate `created_at` (agent reading, awaiting confirmation) | Approved (audit part proposed) | 2026-12-15 | this turn |
+| IDENT-Q-067 | `UserActivated` merged into `UserRegistered`: confirmation completion is activation; after successful registration the account is active. `UserActivated` dropped from the catalog | Approved | 2026-12-15 | this turn |
 
 > Note: `docs/initialization/identity/decision-log.md` (DEC-001..DEC-004) is treated as a format example, not as recorded decisions — see IDENT-Q-028. DEC numbers start at DEC-001 for real proposals; the open items Q-029..Q-034 will become proposals when decided.

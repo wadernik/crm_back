@@ -47,7 +47,7 @@ All errors are RFC 7807 problem-details JSON:
 
 ### Users (permission-gated per `feature/rbac.md`)
 
-Standard CRUD + `POST /api/users/{id}/block`, `POST /api/users/{id}/unblock` (`identity.users.unblock`, Q-057), `DELETE /api/users/{id}` (soft). Self-service: `GET/PATCH /api/profile` (`identity.profile.view/edit`), `POST /api/profile/pin/regenerate` (`identity.profile.regenerate_pin`). Admin PIN reset for another user and restore endpoints exist as behaviors (Q-055/Q-014) but their permission keys are open — see Q-065.
+Standard CRUD + `POST /api/users/{id}/block`, `POST /api/users/{id}/unblock` (`identity.users.unblock`, Q-057), `DELETE /api/users/{id}` (soft), `POST /api/users/{id}/restore` (`identity.users.restore`, IDENT-Q-065), `POST /api/users/{id}/pin/reset` (`identity.users.pin_reset`, IDENT-Q-065). Self-service: `GET/PATCH /api/profile` (`identity.profile.view/edit`), `POST /api/profile/pin/regenerate` (`identity.profile.regenerate_pin`).
 
 ### Roles
 

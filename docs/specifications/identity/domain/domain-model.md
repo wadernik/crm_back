@@ -24,7 +24,7 @@ updated_at: 2026-12-15
 
 ### User (aggregate root)
 
-Fields: id, name (single column, Q-037), email (unique), phone (optional, normalized, non-unique, Q-011), password_hash (bcrypt, Q-020), pin_hash (bcrypt, verification), pin_fingerprint (HMAC hex, lookup), role (exactly one, Q-050), activated_at, blocked_at, deleted_at (soft delete, Q-014).
+Fields: id, name (single column, Q-037), email (unique), phone (optional, normalized, non-unique, Q-011), password_hash (bcrypt, Q-020), pin_hash (bcrypt, verification), pin_fingerprint (HMAC hex, lookup), role (exactly one, Q-050), activated_at, blocked_at, deleted_at (soft delete, Q-014), created_at, updated_at (IDENT-Q-066).
 
 Invariants:
 1. Email unique per account.
@@ -37,11 +37,11 @@ Invariants:
 
 ### Role (aggregate root)
 
-Fields: stable id, name. Permissions assigned many-to-many. New roles addable without infra changes; identifiers stable; names never hardcoded in checks (Q-050). Deleting/deactivating a role must not leave users in an invalid authorization state.
+Fields: stable id, name, created_at, updated_at (IDENT-Q-066). Permissions assigned many-to-many. New roles addable without infra changes; identifiers stable; names never hardcoded in checks (Q-050). Deleting/deactivating a role must not leave users in an invalid authorization state.
 
 ### Permission (aggregate root)
 
-Fields: unique key, name, description, owning module. Exists unassigned; registered per module; registration never auto-grants (Q-050).
+Fields: unique key, name, description, owning module, created_at, updated_at (IDENT-Q-066). Exists unassigned; registered per module; registration never auto-grants (Q-050).
 
 ### AccessToken (aggregate root)
 
@@ -55,7 +55,7 @@ Invariants:
 
 ### SecurityAuditEvent (append-only)
 
-Append-only record; the application inserts but never updates or deletes via ordinary flows; cleanup only via the dedicated maintenance process (Q-026). Columns per approved catalog (Q-026) plus `actor_type` (`user`/`system`, DEC-001). Access restricted to authorized administrators/security personnel via a special permission (Q-026 — the permission key itself is not yet named).
+Append-only record; the application inserts but never updates or deletes via ordinary flows; cleanup only via the dedicated maintenance process (Q-026). Columns per approved catalog (Q-026) plus `actor_type` (`user`/`system`, DEC-001). `occurred_at` is its single timestamp — no separate `created_at` (IDENT-Q-066). Access restricted to authorized administrators/security personnel via a special permission (Q-026 — the permission key itself is not yet named).
 
 ## Domain events (in-process only, Q-027)
 

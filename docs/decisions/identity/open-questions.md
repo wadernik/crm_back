@@ -70,8 +70,10 @@ Answers source: `open-questions-answers.md` (consolidated answer rounds 001–00
 | IDENT-Q-063 | Self-service permission keys confirmed: `identity.profile.view`, `identity.profile.edit`, `identity.profile.regenerate_pin`, `identity.tokens.revoke_own`; seeded assigned to every role by default. |
 | IDENT-Q-059 | Authorization caching: **Option B** approved — Redis cache keyed by user, invalidated via per-role version key on role-permission change. Owner chose B over the recommended A. See IDENTITY-DEC-002. |
 | IDENT-Q-056b | System actor representation: **Option A** approved — `actor_type` column (`user`/`system`), `actor_user_id` NULL for system actions. See IDENTITY-DEC-001. |
+| IDENT-Q-064 | Audit catalog: `UserDeactivated` vs `UserBlocked`/`UserUnblocked` — Resolved: drop `UserDeactivated`; only block and delete exist as actions. |
+| IDENT-Q-065 | Permission keys for admin PIN reset and user restore — Resolved: `identity.users.pin_reset`, `identity.users.restore` (restore name is agent proposal; answer confirmed the concept without naming it). |
+| IDENT-Q-066 | Timestamps on aggregate roots (User, Role, Permission): `created_at`/`updated_at` added (owner instruction). Audit event keeps `occurred_at` as its single timestamp — no separate `created_at` (agent reading, awaiting confirmation). |
 
 ## Open
 
-- **IDENT-Q-064** (non-blocking) — Audit catalog: relationship between `UserDeactivated` and `UserBlocked`/`UserUnblocked` (Q-062). Is `UserDeactivated` the soft-delete event, or a separate deactivation action? Needs a definition to avoid two overlapping events.
-- **IDENT-Q-065** (non-blocking) — Permission keys not in the confirmed set: admin PIN reset for another user (`UserPinReset` implies an operation — `identity.users.pin_reset`?) and user restore (Q-014). Confirm whether they get permission keys and their names.
+None.

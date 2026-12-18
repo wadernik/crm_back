@@ -30,4 +30,4 @@ updated_at: 2026-12-15
 
 ## Events
 
-`UserCreated` at draft creation; `UserRegistered` at confirmation completion; `UserActivated` on activation; `UserEmailChanged` on email change (IDENT-Q-027/Q-061). See `domain/events.md`.
+`UserCreated` at draft creation; `UserRegistered` at confirmation completion, which is also activation (IDENT-Q-067); `UserEmailChanged` on email change (IDENT-Q-027/Q-061). See `domain/events.md`.

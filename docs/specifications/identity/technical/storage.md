@@ -31,8 +31,8 @@ No `remember_token`, no `email_verified_at`/`verified_at` (Q-012; skeleton defau
 
 ## roles / permissions / role_permissions
 
-- `roles`: stable id, name unique. Seeded with the seven approved roles (Q-056).
-- `permissions`: key unique, name, description, module. Seeded with the initial Identity set (Q-050/Q-057/Q-063); self-service keys assigned to every role via seed (Q-063).
+- `roles`: stable id, name unique, created_at, updated_at (IDENT-Q-066). Seeded with the seven approved roles (Q-056).
+- `permissions`: key unique, name, description, module, created_at, updated_at (IDENT-Q-066). Seeded with the initial Identity set (Q-050/Q-057/Q-063); self-service keys assigned to every role via seed (Q-063).
 - `role_permissions`: many-to-many pivot (Q-050).
 
 ## personal_access_tokens (Sanctum, extended)

@@ -10,7 +10,7 @@ updated_at: 2026-12-15
 
 ## Operations (approved permission set, IDENT-Q-050/Q-057)
 
-List users, view a user, create users (draft), edit users, block user, unblock user (`identity.users.unblock` confirmed), delete user (soft). Which non-admin roles hold these permissions is **not decided** — only Administrator unrestricted access is established (IDENT-Q-050); the matrix remains open in `docs/decisions/identity/open-questions.md` (Q-050 contents).
+List users, view a user, create users (draft), edit users, block user, unblock user (`identity.users.unblock` confirmed), delete user (soft), restore user (`identity.users.restore`), reset another user's PIN (`identity.users.pin_reset`). Which non-admin roles hold these permissions is **not decided** — only Administrator unrestricted access is established (IDENT-Q-050); the matrix remains open in `docs/decisions/identity/open-questions.md` (Q-050 contents).
 
 ## States (approved, IDENT-Q-009/Q-013/Q-014/Q-036)
 
@@ -20,10 +20,10 @@ List users, view a user, create users (draft), edit users, block user, unblock u
 - **Deleted**: soft delete (`deleted_at`); all tokens revoked; audit history kept; the user can be restored.
 - Precedence rules: a draft user **cannot be blocked** but can be soft-deleted; a blocked user can be soft-deleted; state order draft → active → (blocked ⇄ active), any state → deleted.
 
-## Known gaps (open questions, not requirements)
+## Resolved during drafting (2026-12-15)
 
-- Permission keys for **restore** and **admin PIN reset** are not in the confirmed permission list (flagged as Q-065).
-- Relationship between audit `UserDeactivated` and `UserBlocked`/`UserUnblocked` (flagged as Q-064).
+- Permission keys confirmed (IDENT-Q-065): `identity.users.pin_reset` (admin PIN reset for another user) and `identity.users.restore` (restore key name is the agent's proposal, as the answer confirmed the concept without naming it).
+- `UserDeactivated` dropped from the audit catalog — only block and delete exist as actions (IDENT-Q-064); `UserBlocked`/`UserUnblocked` cover block.
 
 ## PIN management (approved, IDENT-Q-044/Q-055)
 
@@ -33,4 +33,4 @@ List users, view a user, create users (draft), edit users, block user, unblock u
 
 ## Events
 
-`UserCreated`, `UserActivated`, `UserDeactivated`, `UserBlocked`, `UserUnblocked`, `UserPinChanged`, `UserPinReset`, `UserEmailChanged` (IDENT-Q-061/Q-062). See `domain/events.md`.
+`UserCreated`, `UserRegistered` (confirmation = activation, IDENT-Q-067), `UserBlocked`, `UserUnblocked`, `UserPinChanged`, `UserPinReset`, `UserEmailChanged` (IDENT-Q-061/Q-062/Q-064). See `domain/events.md`.
