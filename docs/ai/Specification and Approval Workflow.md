@@ -46,7 +46,7 @@ docs/decisions/{module}/
 ### 3. Approval Rules
 
 1. Only the project owner can approve or reject requirements and decision proposals.
-2. Codex may analyze, recommend, and prepare decisions, but must never approve its own proposals.
+2. Agent may analyze, recommend, and prepare decisions, but must never approve its own proposals.
 3. Explicit approval must be obtained before treating a proposed decision as authoritative.
 4. Accepted decisions must be recorded in the corresponding module's decision log.
 5. Approved requirements must be reflected in the relevant specification files.
@@ -67,7 +67,7 @@ docs/decisions/{module}/
 
 1. Implement only against approved specifications.
 2. Do not implement unresolved or unapproved business requirements.
-3. Non-blocking implementation details may be decided by Codex when they do not alter approved requirements, domain rules, or architectural constraints.
+3. Non-blocking implementation details may be decided by Agent when they do not alter approved requirements, domain rules, or architectural constraints.
 4. Document significant technical assumptions and explain their rationale.
 5. If implementation reveals a missing requirement, ambiguity, or conflict, stop the affected work and request clarification.
 6. Never modify approved specifications without explicit authorization.
@@ -84,12 +84,20 @@ docs/decisions/{module}/
 
 Use the following statuses consistently:
 
-- `draft` — specification is being prepared.
-- `in_review` — specification is awaiting project owner review.
+- `draft` — specification is being prepared, or has been prepared but was not yet handed to the project owner for review.
+- `in_review` — the specification has been handed to the project owner for review, or the owner has requested changes; it remains `in_review` until explicitly approved.
 - `approved` — specification has been explicitly approved.
 - `implemented` — implementation has been completed and verified against acceptance criteria.
 - `deprecated` — specification is no longer applicable.
 
-Codex must never promote a specification to `approved` without explicit project owner approval.
+Agent must never promote a specification to `approved` without explicit project owner approval.
 
 Implementation completion alone does not justify the `implemented` status. Verification against approved acceptance criteria is required.
+
+### 8. Specification Metadata
+
+Each specification file must carry a metadata header with: `id`, `name`, `version`, `status`, `updated_at`.
+
+- `updated_at` is the date of the last change to the file, including status transitions — approval is a change, so approving a specification must update `updated_at`.
+- Post-approval content changes require a new review (§3.6) and must bump `version` and update `updated_at`.
+- Status transitions (`draft` → `in_review` → `approved` → `implemented`) must be recorded in the module's `decision-log.md` with date and the approving decision reference, so approval history is auditable.

@@ -2,8 +2,8 @@
 id: IDENTITY-FS-003
 name: Authentication — PIN login, fallback, lockout
 version: 0.1.0
-status: draft
-updated_at: 2026-12-15
+status: approved
+updated_at: 2026-12-18
 ---
 
 # Functional spec: Authentication

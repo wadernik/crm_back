@@ -3,7 +3,7 @@ id: IDENTITY-FS-005
 name: RBAC — roles, permissions, authorization
 version: 0.1.0
 status: draft
-updated_at: 2026-12-15
+updated_at: 2026-12-18
 ---
 
 # Functional spec: RBAC
@@ -22,7 +22,7 @@ Mechanism approved in full (IDENT-Q-050); contents of the role→permission matr
 
 - DB-backed records with stable unique identifiers; minimum fields: key, human-readable name, description, owning module.
 - Key convention: `<module>.<resource>.<action>` (e.g. `identity.users.create`).
-- Initial Identity permission set: `identity.users.list/view/create/update/block/unblock/delete`, `identity.roles.list/view/create/update/assign_permissions/delete` (IDENT-Q-050/Q-057), plus self-service keys `identity.profile.view/edit/regenerate_pin`, `identity.tokens.revoke_own` seeded **assigned to every role by default** (IDENT-Q-058/Q-063).
+- Initial Identity permission set: `identity.users.list/view/create/update/block/unblock/delete`, `identity.roles.list/view/create/update/assign_permissions/delete` (IDENT-Q-050/Q-057), plus self-service keys `identity.profile.view/edit/regenerate_pin` seeded **assigned to every role by default** (IDENT-Q-058/Q-063). Revoking own tokens requires **no permission** — authenticated-only self-service (IDENT-Q-034); `identity.tokens.revoke_own` is dropped from the catalog (IDENT-Q-069).
 - Registration of a permission never auto-grants it; adding a permission never requires changes to core RBAC infrastructure; no permissions for unspecified modules.
 - Future modules register their own keys through module seeders or a permission registry.
 

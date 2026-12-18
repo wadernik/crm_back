@@ -3,7 +3,7 @@ id: IDENTITY-AC-001
 name: Identity acceptance criteria scenarios
 version: 0.1.0
 status: draft
-updated_at: 2026-12-15
+updated_at: 2026-12-18
 ---
 
 # Acceptance criteria
@@ -50,7 +50,7 @@ Each scenario is Given/When/Then against approved requirements. These become aut
 27. Given an Administrator, when calling any permission-gated operation, then access is granted regardless of assignments (Q-050).
 28. Given a permission registered without assignment, when any role user calls it, then access is denied; registration does not auto-grant (Q-050).
 29. Given exactly one role per user, when the role changes, then audit records old_role_id/new_role_id with the actor (Q-026/Q-050).
-30. Given self-service keys (`identity.profile.*`, `identity.tokens.revoke_own`), when any authenticated user of any seeded role uses them, then access is granted (Q-063).
+30. Given self-service keys (`identity.profile.*`), when any authenticated user of any seeded role uses them, then access is granted (Q-063). Revoking own tokens requires no permission key — authenticated only (Q-034, IDENT-Q-069).
 31. Given a role-permission assignment change, then the next authorization check for an affected user reflects the change (cache invalidation via role version key, DEC-002).
 32. Given a user not holding `identity.roles.assign_permissions` (and not Administrator), when attempting to change role permissions, then it is denied (Q-050).
 

@@ -67,7 +67,7 @@ Answers source: `open-questions-answers.md` (consolidated answer rounds 001–00
 | IDENT-Q-060 | PIN delivered by email as plaintext, confirmed, no masking; recorded as accepted security risk. |
 | IDENT-Q-061 | `UserEmailChanged` added to the audit catalog; covers admin/manager email change on resend and user self-edit of email during confirmation. |
 | IDENT-Q-062 | Audit events redefined as `UserBlocked`/`UserUnblocked` (replaces `UserLocked`/`UserUnlocked`; lockout itself remains client-scoped). |
-| IDENT-Q-063 | Self-service permission keys confirmed: `identity.profile.view`, `identity.profile.edit`, `identity.profile.regenerate_pin`, `identity.tokens.revoke_own`; seeded assigned to every role by default. |
+| IDENT-Q-063 | Self-service permission keys confirmed: `identity.profile.view`, `identity.profile.edit`, `identity.profile.regenerate_pin`; seeded assigned to every role by default. `identity.tokens.revoke_own` dropped — self-revoke needs no permission (IDENT-Q-069). |
 | IDENT-Q-059 | Authorization caching: **Option B** approved — Redis cache keyed by user, invalidated via per-role version key on role-permission change. Owner chose B over the recommended A. See IDENTITY-DEC-002. |
 | IDENT-Q-056b | System actor representation: **Option A** approved — `actor_type` column (`user`/`system`), `actor_user_id` NULL for system actions. See IDENTITY-DEC-001. |
 | IDENT-Q-064 | Audit catalog: `UserDeactivated` vs `UserBlocked`/`UserUnblocked` — Resolved: drop `UserDeactivated`; only block and delete exist as actions. |

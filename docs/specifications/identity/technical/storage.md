@@ -2,13 +2,13 @@
 id: IDENTITY-TC-002
 name: Identity storage schema
 version: 0.1.0
-status: draft
-updated_at: 2026-12-15
+status: approved
+updated_at: 2026-12-18
 ---
 
 # Storage (PostgreSQL)
 
-Skeleton `users`/`sessions` tables are superseded here: `sessions` is dropped from scope (IDENT-Q-004); `users` is extended. Assumptions are marked; approved facts cite decisions.
+Skeleton `users`/`sessions` tables are superseded here: `sessions` is dropped from scope (IDENT-Q-004); `users` is extended. Assumptions marked here were approved together with this specification on 2026-12-18; approved facts cite decisions.
 
 ## users
 
@@ -37,7 +37,7 @@ No `remember_token`, no `email_verified_at`/`verified_at` (Q-012; skeleton defau
 
 ## personal_access_tokens (Sanctum, extended)
 
-Sanctum base columns plus (assumptions — pending approval): `type` (`employee_access`), `device_fingerprint`, `abilities_snapshot` (JSON at issue, Q-005), `expires_at` (fixed at issue, Q-023), `revoked_at` + `revocation_reason` — **revocation must keep the row** so `AccessTokenRevoked` can reference `token_id`; plain Sanctum deletes rows on revoke, so soft-revocation is an assumption requiring approval (Q-026 requires token_id references).
+Sanctum base columns plus (assumptions — pending approval): `type` — **PostgreSQL enum** (`employee_access`; `integration_access` reserved in the value set for the deferred integration iteration, Q-049) (IDENTITY-Q-068), `device_fingerprint`, `abilities_snapshot` (JSON at issue, Q-005), `expires_at` (fixed at issue, Q-023), `revoked_at` + `revocation_reason` — **revocation must keep the row** so `AccessTokenRevoked` can reference `token_id`; plain Sanctum deletes rows on revoke, so soft-revocation is an assumption requiring approval (Q-026 requires token_id references).
 
 ## registration_links
 
@@ -45,7 +45,7 @@ Sanctum base columns plus (assumptions — pending approval): `type` (`employee_
 
 ## security_audit_events
 
-Append-only (Q-026): columns exactly as approved catalog — `id` (UUID/ULID), `event_type`, `occurred_at`, `user_id`, `actor_user_id`, `ip_address` (`inet`), `user_agent` (length-limited), `token_id`, `metadata` JSONB — **plus `actor_type`** (`user`/`system`) per IDENTITY-DEC-001. Application inserts only; cleanup exclusively by the maintenance process. Access restricted to authorized administrators/security personnel via a special permission (Q-026).
+Append-only (Q-026): columns exactly as approved catalog — `id` (UUID/ULID), `event_type`, `occurred_at`, `user_id`, `actor_user_id`, `ip_address` (`inet`), `user_agent` (length-limited), `token_id`, `metadata` JSONB — **plus `actor_type`, a PostgreSQL enum** (`user`/`system`) per IDENTITY-DEC-001 and IDENTITY-Q-068. Application inserts only; cleanup exclusively by the maintenance process. Access restricted to authorized administrators/security personnel via a special permission (Q-026).
 
 ## Pepper
 

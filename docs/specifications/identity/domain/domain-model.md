@@ -2,8 +2,8 @@
 id: IDENTITY-DM-001
 name: Identity domain model — aggregates and invariants
 version: 0.1.0
-status: draft
-updated_at: 2026-12-15
+status: approved
+updated_at: 2026-12-18
 ---
 
 # Domain model
