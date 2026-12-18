@@ -3,7 +3,7 @@ id: IDENTITY-EV-001
 name: Identity event catalogs
 version: 0.1.0
 status: draft
-updated_at: 2026-12-
+updated_at: 2026-12-18
 ---
 
 # Event catalogs
